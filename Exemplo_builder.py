@@ -37,3 +37,47 @@ class ComputadorBuilder:
 
     def obter_resultado(self):
         return self.computador
+
+# Builder concreto
+# Responsável por criar um computador gamer
+class ComputadorGamerBuilder(ComputadorBuilder):
+
+    def adicionar_processador(self):
+        self.computador.processador = "Intel Core i9"
+
+    def adicionar_memoria(self):
+        self.computador.memoria = "32 GB"
+
+    def adicionar_armazenamento(self):
+        self.computador.armazenamento = "2 TB SSD"
+
+    def adicionar_placa_video(self):
+        self.computador.placa_video = "RTX 5090"
+        
+# Director
+# Controla a ordem em que o objeto será construído
+class Diretor:
+
+    def construir_computador(self, builder):
+        builder.adicionar_processador()
+        builder.adicionar_memoria()
+        builder.adicionar_armazenamento()
+        builder.adicionar_placa_video()
+
+
+# Programa principal
+if __name__ == "__main__":
+
+    diretor = Diretor()
+
+    # Cria o builder específico
+    builder_gamer = ComputadorGamerBuilder()
+
+    # O diretor coordena a construção
+    diretor.construir_computador(builder_gamer)
+
+    # Obtém o produto final
+    computador = builder_gamer.obter_resultado()
+
+    # Exibe o resultado
+    computador.exibir_configuracao()
